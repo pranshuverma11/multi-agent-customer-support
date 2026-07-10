@@ -1,0 +1,33 @@
+Company Name: SmartTech Solutions
+
+Business Hours:
+Monday to Saturday
+9:00 AM to 6:00 PM
+
+Refund Policy:
+Customers can request a refund within 7 days of purchase.
+
+Shipping Policy:
+Orders are delivered within 3-5 business days.
+
+International Shipping:
+Currently, we do NOT provide international shipping.
+
+Payment Methods:
+Credit Card
+Debit Card
+UPI
+Net Banking
+
+Technical Support:
+Email: support@smarttech.com
+Phone: +91-9876543210
+
+Password Reset:
+Click the "Forgot Password" option on the login page.
+
+Office Address:
+New Delhi, India
+
+Contact Email:
+info@smarttech.com

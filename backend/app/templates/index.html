@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Multi-Agent Customer Support</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+    <h2>🤖 AI Support</h2>
+
+    <ul>
+
+        <li class="active">
+            <a href="#dashboard">🏠 Dashboard</a>
+        </li>
+
+        <li>
+            <a href="#chat">💬 Chat</a>
+        </li>
+
+        <li>
+            <a href="#agents">🤖 AI Agents</a>
+        </li>
+
+        <li>
+            <a href="#knowledge">📚 Knowledge Base</a>
+        </li>
+
+        <li>
+            <a href="/about">ℹ️ About</a>
+        </li>
+
+    </ul>
+
+</div>
+
+    <div class="main">
+
+      <div class="topbar" id="dashboard">
+
+    <div>
+
+        <h1>🤖 SupportAI</h1>
+
+        <p class="subtitle">
+            Multi-Agent Customer Support System
+        </p>
+
+        <p class="tech">
+            Powered by FastAPI • Groq • Llama 3.3 • Python
+        </p>
+
+    </div>
+
+    <div class="status">
+
+        <span class="dot"></span>
+
+        AI Online
+
+    </div>
+
+</div>
+
+        <div class="stats" id="agents">
+
+    <div class="card">
+        <h2>{{ history|length }}</h2>
+        <p>Total Conversations</p>
+    </div>
+
+    <div class="card">
+        <h2>4</h2>
+        <p>AI Agents</p>
+    </div>
+
+    <div class="card">
+        <h2>24/7</h2>
+        <p>Availability</p>
+    </div>
+
+    <div class="card">
+        <h2>Llama 3.3</h2>
+        <p>AI Model</p>
+    </div>
+
+</div>
+    <div id="knowledge"></div>
+        <div class="chat-box" id="chat">
+
+            {% if history %}
+
+                {% for chat in history %}
+
+                <div class="user-message">
+
+                    <div class="title">
+
+                        👤 You
+
+                    </div>
+
+                    <div class="bubble">
+
+                        {{ chat.query }}
+
+                    </div>
+
+                </div>
+
+                <div class="ai-message">
+
+                    <div class="title">
+
+                        {% if chat.agent == "FAQ" %}
+<div class="title">🟢 FAQ Agent</div>
+
+{% elif chat.agent == "BILLING" %}
+<div class="title">💳 Billing Agent</div>
+
+{% elif chat.agent == "SHIPPING" %}
+<div class="title">🚚 Shipping Agent</div>
+
+{% elif chat.agent == "TECHNICAL" %}
+<div class="title">🛠 Technical Agent</div>
+
+{% else %}
+<div class="title">🤖 AI Agent</div>
+{% endif %}
+
+                    </div>
+
+                    <div class="bubble">
+
+                        {{ chat.response }}
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            {% else %}
+<div class="welcome">
+
+    <h2>👋 Welcome to SupportAI</h2>
+
+    <p>
+        Your AI-powered customer support assistant.
+    </p>
+
+    <div class="features">
+
+        <span>💳 Billing</span>
+
+        <span>🚚 Shipping</span>
+
+        <span>🟢 FAQ</span>
+
+        <span>🛠 Technical</span>
+
+    </div>
+
+</div>
+            {% endif %}
+
+        </div>
+
+        <div class="input-area">
+
+            <form action="/chat-ui"
+                  method="get">
+
+                <input
+                    type="text"
+                    name="query"
+                    placeholder="💬 Ask about billing, shipping, refunds or technical support..."
+                    required>
+
+                <button type="submit">
+
+                     🚀 Ask AI
+
+                </button>
+
+            </form>
+
+            <a href="/clear-chat">
+
+                <button class="clear">
+
+                    🗑 Clear Chat
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+<footer id="about">
+
+    <h3>🤖 SupportAI</h3>
+
+    <p>
+        Multi-Agent Customer Support System
+    </p>
+
+    <p>
+        Built with Python • FastAPI • Groq • Llama 3.3 • HTML • CSS • Jinja2
+    </p>
+
+    <p>
+        © 2026 Pranshu Verma
+    </p>
+
+</footer>
+
+</body>
+
+</html>
